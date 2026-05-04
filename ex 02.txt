@@ -1,0 +1,31 @@
+python importpygame
+from sys import exit
+
+# 1. Inicializar pygame
+pygame.init()
+
+# Configurações da tela
+LARGURA, ALTURA = 720, 720
+tela = pygame.display.set_mode((LARGURA, ALTURA)) # Correção: set_mode é necessário
+pygame.display.set_caption("Meu primeiro jogo") # Correção: sintaxe set_caption
+
+# Variavel com a cor do fundo em RGB
+cor_fundo = (30, 144, 255)
+rodando = True
+
+# Loop principal do jogo
+while rodando:
+    # Gerenciamento de eventos (clicar no X, teclas, etc)
+    for evento in pygame.event.get(): # Correção: pygame.event.get()
+        if evento.type == pygame.QUIT:
+            rodando = False
+
+    # Pintar o fundo da tela
+    tela.fill(cor_fundo) # Correção: tela.fill(cor)
+
+    # Atualizar a tela
+    pygame.display.flip() # Essencial para mostrar o que foi desenhado
+
+# Sair do jogo
+pygame.quit() # Correção: pygame.quit()
+exit()
